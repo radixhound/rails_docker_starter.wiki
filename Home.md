@@ -177,7 +177,36 @@ total 40
 
 This is what it looks like now. It’s just the files that we were directed to create in the article and a shell script that I can use to put commands into more permanently. I don’t want you to think, dear reader that I just pulled all the shell script commands out of my head. I did [some googling](https://stackoverflow.com/questions/59895/how-can-i-get-the-directory-where-a-bash-script-is-located-from-within-the-scrip) for a [few things](https://linuxhint.com/replace_string_in_file_bash/). But the result is that I can now blow away the folder I’m working on and re-run the script and see what happens. Fast iteration is the key to faster progress.
 
-The end result is something I’m pretty happy with. I now have one command that will run all of the steps in the article and it replaces the ugly `myapp` that they use as the app name with the one I choose to give (in this case `playful_ruby`.) It also starts up the Postgres image, uses `sed` to edit the `config/database.yml` file and creates the database before launching the Rails server.
+The end result is something I’m pretty happy with. I now have one command that will run all of the steps in the article and it replaces the ugly `myapp` that they use as the app name with the one I choose to give (in this case `playful_ruby`.) It also starts up the Postgres image, uses `sed` to edit the `config/database.yml` file and creates the database before launching the Rails server. There were a bunch of things that I iterated on while tinkering with this so let’s review what I added:
+
+### Change ‘myapp’ to my chosen app name
+By default, the example creates an app named `myapp` and if you look into the `config/database.yml` file you’ll see something like:
+```
+database: myapp_development
+```
+
+And you’ll see `module Myapp` in your `application.rb` yuck. So I updated this in my script. It will edit the `Dockerfile` and `docker-compose.yml` to use the name provided.
+
+### Automatically update the database.yml
+After setting up the project, the instructions tell you to manually make changes to the `config/database.yml` file. Basically you’re adding the default username and host name for the Postgres image. I made it so that the script automatically does that for you.
+
+### Create the database
+I wanted to be able to run the script and just visit `localhost:3000` and see the Rails app running. In order to do this I added commands to launch the Postgres container in the background and then later run `rails db:create` before bringing up the app.
+
+### Use the system’s .gitconfig
+There was a message that was popping up when creating the new Rails app notifying me that it set the default branch to `master` and that I should update my `git config`.. This was because the new docker container didn’t have a `.gitconfig`. I was able to update the `docker-compose.yml` to mount a volume pointing at my local config so that it would honour my system’s setting.
+If you haven’t set up your local `.gitconfig` this is a good reminder to put your tweaks in there and set your default branch. In my case it’s
+
+```
+git config --global init.defaultBranch main
+```
+Because that’s what we use at work. But use what you want.
+
+## Demo + Shutting It Down
+Here’s a short video of the script in action. It’s really nice to be able to get a new Rails 7 app using Docker up in just a minute. 
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Q-dCu7DVY10" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 
 Since these are all launched now in the background, be mindful of the fact that if you want to shut down the docker containers, change directory into your app folder and run:
 
