@@ -206,7 +206,7 @@ Because that’s what we use at work. But use what you want.
 Here’s a short video of the script in action. It’s really nice to be able to get a new Rails 7 app using Docker up in just a minute. 
 
 
-[![Script in action](http://img.youtube.com/vi/Q-dCu7DVY10/0.jpg)](http://www.youtube.com/watch?v= Q-dCu7DVY10 "Script In Action")
+[![Script in action](http://img.youtube.com/vi/Q-dCu7DVY10/0.jpg)](http://www.youtube.com/watch?v=Q-dCu7DVY10)
 
 
 Since these are all launched now in the background, be mindful of the fact that if you want to shut down the docker containers, change directory into your app folder and run:
