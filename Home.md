@@ -22,17 +22,17 @@ There doesn’t appear to be a way to install docker desktop with home-brew? So 
 
 Now that it’s downloaded, let’s run it.
 
-[image:F6404376-28CF-4146-94DC-65AB705F8AD8-60614-000006320B488F06/Screen Shot 2022-07-19 at 1.36.20 PM.png]
-
-[image:A3E8B979-24BB-4A57-A4F9-6BFF085F9867-60614-0000063216B444CA/Screen Shot 2022-07-19 at 1.36.37 PM.png]
+![Screen Shot 2022-07-19 at 1 36 20 PM](https://user-images.githubusercontent.com/17362/179871153-9df0750b-cee9-4b7d-8ca5-788e08870151.png)
+![Screen Shot 2022-07-19 at 1 36 37 PM](https://user-images.githubusercontent.com/17362/179871159-b750f668-a4ae-40f8-b604-f7b4972e4ccf.png)
 
 I’m not going to get into it in much detail. It’s installed. The thing that I haven’t done for a while though and never on Apple Silicon is to allocate resources. Apparently M1 Macs don’t need more that 8gb of RAM… I suppose I’ll be testing that out soon.
 
 We’ll go with these settings for now:
 
-[image:1051F03B-10AA-4A24-AB54-BFCC263606B5-60614-00000633E7113F38/Screen Shot 2022-07-19 at 1.42.50 PM.png]
-[image:704E6096-A6D4-4B77-9C89-7940A5EC66F0-60614-00000633E7145F63/Screen Shot 2022-07-19 at 1.42.43 PM.png]
-[image:12EC410E-658A-44DB-ABA9-040B1A954E54-60614-00000633E715B399/Screen Shot 2022-07-19 at 1.42.35 PM.png]
+![Screen Shot 2022-07-19 at 1 42 43 PM](https://user-images.githubusercontent.com/17362/179871204-b77daf96-9efe-4a84-a842-71e459a41779.png)
+![Screen Shot 2022-07-19 at 1 42 50 PM](https://user-images.githubusercontent.com/17362/179871206-d9849a2d-abd0-4ff4-b848-a91ea313ab01.png)
+![Screen Shot 2022-07-19 at 1 42 35 PM](https://user-images.githubusercontent.com/17362/179871201-73a87503-edff-4466-8379-8f2e69969d33.png)
+
 
 Now what? I guess I need to try running something.
 
@@ -119,8 +119,7 @@ docker compose run --no-deps web bundle install
 
 BUT it still fails. (╯°□°)╯︵ ┻━┻ 
 
-
-[image:8DED1BE7-2C44-4B28-AB25-332989DEFB3E-60614-00000647BAFCC9C5/hmm-thinking.gif]
+![hmm-thinking](https://user-images.githubusercontent.com/17362/179871235-0d6af1a3-2ee2-4822-bd18-272c7198aaba.gif)
 
 After a few minutes of tinkering it seems like there are a few related problems going on here.
 
@@ -162,9 +161,10 @@ These are the environment variables that were pre-defined on the source Ruby ima
 ## Automate This For Faster Iteration
 Since I’ve blown away and re-created my folder a couple of times at this point, it is clear to me that I need to stop doing it manually. I’m going to create a little repository and a script so that I can iterate and learn faster.
 
-[image:084A3419-55F4-43CD-BFC7-52B79442B0CA-60614-0000066BD0C7687C/436C1451-F394-4962-9B25-5C1A25F52DD1.png]
+![kermit-typing](https://user-images.githubusercontent.com/17362/179871341-234e8b32-7aae-47db-87d2-665d6cfea6db.gif)
 
 ```
+
 ➜  rails_docker_starter git:(main) ✗ ls -l
 total 40
 -rw-r--r--  1 chris  staff   503 19 Jul 16:17 Dockerfile
